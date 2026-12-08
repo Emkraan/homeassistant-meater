@@ -8,6 +8,7 @@ All notable changes to this integration are documented here.
 - README ambient formula now matches the code (raw-scale decode, one conversion to Celsius), and notes that sub-zero readings on the original MEATER+ are unverified ([#48](https://github.com/Emkraan/homeassistant-meater/issues/48)).
 
 ### Added
+- `.fork.json` marks this repo as a derivative of R00S/meater-in-local-haos so Eir's fork_upstream_watch lane files a review issue when upstream decode or protocol files change.
 - `NOTICE` carrying the BSD-3-Clause notice of R00S/meater-in-local-haos, whose decode constants this integration reuses.
 
 ## [2026.8.10] - 2026-08-10

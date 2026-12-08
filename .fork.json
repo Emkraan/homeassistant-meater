@@ -1,0 +1,12 @@
+{
+  "upstream": "R00S/meater-in-local-haos",
+  "mode": "derivative",
+  "reviewed_sha": "45d373c2320c72a2cac398215a09dfe4e124e758",
+  "watch_paths": [
+    "meater*.yaml",
+    "halted-ble-server-dev/**",
+    "halted-udp-server-dev/**",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ]
+}
