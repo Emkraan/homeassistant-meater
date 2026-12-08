@@ -215,18 +215,19 @@ Temperature and battery are not in the advertisement, so the integration holds a
 (byte[0] + (byte[1] << 8) + 8) / 16
 ```
 
-**Ambient temperature (°C):**
+**Ambient temperature (°C):** computed on the raw scale, then converted once.
 ```
-tip + max(0, ((ra - min(48, oa)) × 16 × 589) / 1487) + 0.5
+raw_ambient = tip_raw + max(0, ((ra - min(48, oa)) × 16 × 589) / 1487)
+ambient     = (raw_ambient + 8) / 16
 ```
-where `ra = byte[2] + (byte[3] << 8)`, `oa = byte[4] + (byte[5] << 8)`
+where `tip_raw = byte[0] + (byte[1] << 8)`, `ra = byte[2] + (byte[3] << 8)`, `oa = byte[4] + (byte[5] << 8)`. These are unsigned 16-bit values, so this decode has not been verified below 0 °C on the original MEATER+ (the MEATER Pro / 2 Plus payload is signed, `raw / 32`).
 
 **Battery (%):**
 ```
 (byte[0] + (byte[1] << 8)) × 10
 ```
 
-Decode formulas are derived from the open ESPHome community config at [R00S/meater-in-local-haos](https://github.com/R00S/meater-in-local-haos).
+The original MEATER+ decode constants and layout come from the ESPHome community config at [R00S/meater-in-local-haos](https://github.com/R00S/meater-in-local-haos) (BSD-3-Clause, Copyright (c) 2026, R00S). Its notice is reproduced in [NOTICE](NOTICE). To keep a probe connected to both an ESP32 and the official MEATER app at once, see that project's `meater-presenter.yaml` (an ESPHome-side setup, not something this integration does).
 
 ---
 
