@@ -1,5 +1,10 @@
 homeassistant-meater
-Copyright (c) 2026 Emkraan (MIT, see LICENSE)
+Copyright 2026 Emkraan
+
+This product was created by Emkraan (https://github.com/Emkraan).
+Anyone who redistributes this software, or a work derived from it, must keep this
+NOTICE and credit Emkraan as the original creator, as required by section 4(d) of
+the Apache License, Version 2.0.
 
 This product reuses protocol constants and decode formulas for the original
 MEATER+ probe (the 6-byte temperature characteristic, the ambient correction
