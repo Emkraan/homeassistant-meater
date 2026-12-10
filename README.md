@@ -13,7 +13,7 @@
   <a href="https://github.com/hacs/integration"><img src="https://img.shields.io/badge/HACS-Custom-blue.svg?style=for-the-badge" alt="HACS Custom"></a>
   <a href="https://github.com/Emkraan/homeassistant-meater/releases"><img src="https://img.shields.io/github/v/release/Emkraan/homeassistant-meater?style=for-the-badge" alt="Latest release"></a>
   <a href="https://www.home-assistant.io/"><img src="https://img.shields.io/badge/Home%20Assistant-2023.12%2B-41BDF5?style=for-the-badge&logo=home-assistant&logoColor=white" alt="HA 2023.12+"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green?style=for-the-badge" alt="License"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-green?style=for-the-badge" alt="License"></a>
 </p>
 
 <div align="center">
@@ -233,4 +233,4 @@ The original MEATER+ decode constants and layout come from the ESPHome community
 
 ## License
 
-Licensed under the MIT License. See [LICENSE](LICENSE) for details.
+Licensed under the Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
