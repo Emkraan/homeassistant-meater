@@ -3,6 +3,7 @@ name: Validate
 on:
   push:
   pull_request:
+    types: [opened, edited, synchronize, reopened]
   merge_group:
   schedule:
     - cron: "17 5 * * *"
@@ -18,53 +19,17 @@ jobs:
     with:
       hacs-category: integration
 
-  check:
-    name: Check
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-
-      - name: No em dashes
-        run: |
-          python3 - << 'PYEOF'
-          import sys, pathlib
-          DASHES = '\u2013\u2014\u2015'
-          SKIP = {'.git', '.github', 'node_modules', '__pycache__', 'dist', 'build', '.venv'}
-          found = False
-          for path in sorted(pathlib.Path('.').rglob('*.md')):
-              if any(p in SKIP for p in path.parts):
-                  continue
-              try:
-                  lines = path.read_text(encoding='utf-8', errors='replace').splitlines()
-              except Exception as e:
-                  print(f'::warning::Could not read {path}: {e}')
-                  continue
-              for lineno, line in enumerate(lines, 1):
-                  if any(ch in line for ch in DASHES):
-                      print(f'::error file={path},line={lineno}::Em/en dash found. Use a hyphen, comma, or colon.')
-                      found = True
-          if found:
-              sys.exit(1)
-          PYEOF
-
-  ruff:
-    name: Ruff
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-
-      - name: Install ruff
-        run: pip install ruff==0.17.7
-
-      - name: Ruff lint
-        run: ruff check .
-
-      - name: Ruff format
-        run: ruff format --check .
+  base:
+    uses: Emkraan/.github/.github/workflows/reusable-pr-check.yml@main
+    permissions:
+      contents: read
+      pull-requests: read
+    with:
+      runs-on: '["ubuntu-latest"]'
 
   ci:
     name: ci
-    needs: [validate, check, ruff]
+    needs: [validate, base]
     runs-on: ubuntu-latest
     if: always()
     steps:
