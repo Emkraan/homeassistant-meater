@@ -8,9 +8,12 @@ on:
   schedule:
     - cron: "17 5 * * *"
 
+permissions:
+  contents: read
+
 jobs:
   validate:
-    uses: Emkraan/ha-shared-workflows/.github/workflows/validate-integration.yml@main
+    uses: Emkraan/ha-shared-workflows/.github/workflows/validate-integration.yml@725100c1764d3ed645ee8b8186d3974b8d4a8d19 # v1.0.0
     # issues: write lets the shared workflow's scheduled-failure alert open and
     # close its "Scheduled validation failing" issue.
     permissions:
@@ -20,7 +23,7 @@ jobs:
       hacs-category: integration
 
   base:
-    uses: Emkraan/.github/.github/workflows/reusable-pr-check.yml@main
+    uses: Emkraan/.github/.github/workflows/reusable-pr-check.yml@4ceb97baf5bd31800aff1e4dd073bead3102f597 # v1.0.0
     permissions:
       contents: read
       pull-requests: read
