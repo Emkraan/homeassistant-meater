@@ -23,7 +23,7 @@ jobs:
       hacs-category: integration
 
   base:
-    uses: Emkraan/.github/.github/workflows/reusable-pr-check.yml@4ceb97baf5bd31800aff1e4dd073bead3102f597 # v1.0.0
+    uses: Emkraan/.github/.github/workflows/reusable-pr-check.yml@0f0190e75fde310a3a02844f1d0bdb9760a944c3 # v1.1.1
     permissions:
       contents: read
       pull-requests: read
