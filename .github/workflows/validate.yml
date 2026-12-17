@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   validate:
-    uses: Emkraan/ha-shared-workflows/.github/workflows/validate-integration.yml@725100c1764d3ed645ee8b8186d3974b8d4a8d19 # v1.0.0
+    uses: Emkraan/ha-shared-workflows/.github/workflows/validate-integration.yml@15aa93d9b40563011eee67bff06c9ed0c1cf8f4c # 2026-12-17 main
     # issues: write lets the shared workflow's scheduled-failure alert open and
     # close its "Scheduled validation failing" issue.
     permissions:
