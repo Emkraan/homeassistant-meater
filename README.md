@@ -234,3 +234,5 @@ The original MEATER+ decode constants and layout come from the ESPHome community
 ## License
 
 Licensed under the Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+
+Pull requests in this repository are merged by the `emkraan-merge-bot` GitHub App.
