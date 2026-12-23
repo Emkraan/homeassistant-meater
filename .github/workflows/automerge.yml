@@ -34,7 +34,7 @@ concurrency:
 
 jobs:
   automerge:
-    uses: Emkraan/.github/.github/workflows/reusable-automerge.yml@0f0190e75fde310a3a02844f1d0bdb9760a944c3 # v1.1.1
+    uses: Emkraan/.github/.github/workflows/reusable-automerge.yml@11a99700bdd42681a3998f850d7df0b95e4f03e7 # v1.1.2
     with:
       runs-on: '"ubuntu-latest"'
       app-client-id: ${{ vars.MERGE_APP_ID }}
